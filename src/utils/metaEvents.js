@@ -9,6 +9,7 @@ const API_BASE =
     : configuredApiBase || (isLocalHost ? "http://localhost:4000" : PROD_API_BASE);
 const configuredCapiEndpoint = import.meta.env.VITE_META_CAPI_ENDPOINT || "";
 const CAPI_ENDPOINT = (configuredCapiEndpoint || `${API_BASE}/api/events/track`)
+  .replace(/^https:\/\/albi-backend-nine\.vercel\.app(?=\/|$)/, PROD_API_BASE)
   .replace(/\/meta\/capi$/, "/api/events/track");
 const META_TEST_EVENT_CODE = import.meta.env.VITE_META_TEST_EVENT_CODE;
 
